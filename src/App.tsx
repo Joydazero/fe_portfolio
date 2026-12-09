@@ -21,9 +21,9 @@ const Layout = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-black dark:bg-gray-900 dark:text-white transition-colors duration-300">
+    <div className="site-shell flex flex-col bg-white text-black dark:bg-gray-900 dark:text-white transition-colors duration-300">
       <Navbar />
-      <main>
+      <main className="flex flex-1 flex-col">
         <Outlet />
       </main>
     </div>

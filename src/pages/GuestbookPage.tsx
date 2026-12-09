@@ -3,13 +3,13 @@ import { motion } from 'framer-motion';
 
 const GuestbookPage: React.FC = () => {
     return (
-        <div className="container mx-auto py-32 px-10 max-w-2xl">
+        <div className="container mx-auto py-10 sm:py-16 lg:py-32 px-4 sm:px-6 lg:px-10 max-w-2xl">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-center mb-16"
+                className="text-center mb-8 sm:mb-16"
             >
-                <h1 className="text-5xl font-black mb-4 tracking-tighter italic underline decoration-gray-100 underline-offset-8">GUESTBOOK</h1>
+                <h1 className="text-4xl sm:text-5xl font-black mb-4 tracking-tighter italic underline decoration-gray-100 underline-offset-8">GUESTBOOK</h1>
                 <p className="text-gray-500">Leave a note for me!</p>
             </motion.div>
 

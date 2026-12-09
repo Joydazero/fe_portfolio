@@ -571,11 +571,11 @@ const publisherProjects: PublisherProject[] = [
 
 const WebPublisherPage: React.FC = () => {
   return (
-    <div className="container mx-auto py-32 px-10">
+    <div className="container mx-auto py-10 sm:py-16 lg:py-32 px-4 sm:px-6 lg:px-10">
       <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        className="mb-20"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-10 lg:mb-20"
       >
         <Link
           to="/projects"
@@ -583,7 +583,7 @@ const WebPublisherPage: React.FC = () => {
         >
           ← Back to Projects
         </Link>
-        <h1 className="text-6xl font-black mb-4 tracking-tighter italic">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-4 tracking-tighter italic">
           WEB PUBLISHER
           <br />
           PROJECTS
@@ -593,7 +593,7 @@ const WebPublisherPage: React.FC = () => {
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 gap-12 max-w-5xl">
+      <div className="grid grid-cols-1 gap-8 lg:gap-12 max-w-5xl">
         {publisherProjects.map((project, index) => (
           <motion.div
             key={index}
@@ -607,13 +607,13 @@ const WebPublisherPage: React.FC = () => {
               delay: (index % 5) * 0.02,
               ease: "easeOut",
             }}
-            className="group border-b border-gray-100 pb-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-8"
+            className="group border-b border-gray-100 pb-8 lg:pb-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 md:gap-8"
           >
-            <div className="flex-1">
+            <div className="min-w-0 max-w-full flex-1 [overflow-wrap:anywhere]">
               <span className="text-xs font-mono text-gray-400 mb-2 block">
                 {project.date}
               </span>
-              <h2 className="text-3xl font-bold mb-4 group-hover:text-accent transition-colors underline decoration-transparent group-hover:decoration-accent decoration-2 underline-offset-8">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-4 group-hover:text-accent transition-colors underline decoration-transparent group-hover:decoration-accent decoration-2 underline-offset-8">
                 {project.title}
               </h2>
               {project.description?.map((d) => (
@@ -642,7 +642,7 @@ const WebPublisherPage: React.FC = () => {
               <Link
                 to={project.url}
                 target="_blank"
-                className="px-8 py-4 border border-black rounded-full font-bold hover:bg-black hover:text-white transition-all transform hover:scale-105"
+                className="shrink-0 px-6 sm:px-8 py-3 sm:py-4 border border-black rounded-full font-bold hover:bg-black hover:text-white transition-all transform hover:scale-105"
               >
                 View Project
               </Link>
