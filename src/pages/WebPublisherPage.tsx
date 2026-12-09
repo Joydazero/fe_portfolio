@@ -26,6 +26,7 @@ interface PublisherProject {
   date?: string;
   contribution: string;
   url?: string;
+  troubleshootingUrl?: string;
 }
 const publisherProjects: PublisherProject[] = [
   {
@@ -51,6 +52,7 @@ const publisherProjects: PublisherProject[] = [
     date: "2026.07~2026.09(Freelance)",
     contribution: "100%",
     url: kbProjectImg,
+    troubleshootingUrl: "/troubleshooting/index.html",
   },
   {
     title: "[보안]교통예보시스템 기능개선",
@@ -638,14 +640,26 @@ const WebPublisherPage: React.FC = () => {
                 ))}
               </div>
             </div>
-            {project.url && (
-              <Link
-                to={project.url}
-                target="_blank"
-                className="shrink-0 px-6 sm:px-8 py-3 sm:py-4 border border-black rounded-full font-bold hover:bg-black hover:text-white transition-all transform hover:scale-105"
-              >
-                View Project
-              </Link>
+            {(project.url || project.troubleshootingUrl) && (
+              <div className="flex shrink-0 flex-col items-stretch gap-3 text-center">
+                {project.url && (
+                  <Link
+                    to={project.url}
+                    target="_blank"
+                    className="px-6 sm:px-8 py-3 sm:py-4 border border-current rounded-full font-bold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+                  >
+                    View Project
+                  </Link>
+                )}
+                {project.troubleshootingUrl && (
+                  <a
+                    href={project.troubleshootingUrl}
+                    className="px-6 sm:px-8 py-3 sm:py-4 rounded-full bg-gray-900 text-white font-bold hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 transition-colors"
+                  >
+                    Troubleshooting
+                  </a>
+                )}
+              </div>
             )}
           </motion.div>
         ))}
